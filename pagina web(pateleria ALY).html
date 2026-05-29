@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Pastelería ALY | Tradición y sabor familiar</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,600;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fef8f0;
+            color: #2e241f;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* Header/Nav */
+        .navbar {
+            background-color: #ffffffdd;
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            border-bottom: 1px solid #f0e2d0;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #a5562c;
+        }
+        .logo span {
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: block;
+            font-family: 'Inter', sans-serif;
+            color: #8b694a;
+            letter-spacing: 1px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #3e2a24;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover {
+            color: #c47a44;
+        }
+        /* Hero */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(0,0,0,0.5);
+            padding: 2.5rem;
+            border-radius: 28px;
+            backdrop-filter: blur(3px);
+        }
+        .hero-content h1 {
+            font-size: 3.8rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+        .btn-primary {
+            background-color: #e8a063;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2e241f;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.25s ease;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .btn-primary:hover {
+            background-color: #cf8147;
+            transform: scale(1.02);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+            color: white;
+        }
+        /* secciones generales */
+        section {
+            padding: 5rem 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.6rem;
+            margin-bottom: 3rem;
+            color: #512e1a;
+            position: relative;
+        }
+        .section-title:after {
+            content: '';
+            width: 80px;
+            height: 3px;
+            background: #e8a063;
+            display: block;
+            margin: 0.8rem auto 0;
+            border-radius: 4px;
+        }
+        /* ventajas */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2.2rem;
+            margin: 2rem 0;
+        }
+        .feature-card {
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 32px;
+            text-align: center;
+            transition: 0.25s;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.02);
+            border: 1px solid #f7e5d4;
+        }
+        .feature-card i {
+            font-size: 2.8rem;
+            color: #c67b42;
+            margin-bottom: 1rem;
+        }
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.7rem;
+        }
+        .feature-card p {
+            color: #5e4b3d;
+        }
+        /* productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .product-card {
+            background: #ffffff;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border: 1px solid #f2e3d6;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+        }
+        .product-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+        .product-info {
+            padding: 1.5rem;
+        }
+        .product-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .product-info p {
+            color: #6c5140;
+            margin-bottom: 1rem;
+        }
+        .price-tag {
+            font-weight: 700;
+            color: #a5562c;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            background: #fff2e8;
+            padding: 0.2rem 1rem;
+            border-radius: 50px;
+        }
+        .family-badge {
+            font-size: 0.8rem;
+            background: #f2e0ce;
+            padding: 0.3rem 0.8rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+        /* evento especial: pasteles para boda, bautizo, XV */
+        .eventos-especiales {
+            margin-top: 4rem;
+            background: #fff6ef;
+            border-radius: 48px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid #f3e1cf;
+        }
+        .eventos-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            justify-content: center;
+        }
+        .evento-imagen {
+            flex: 1;
+            min-width: 250px;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+        }
+        .evento-imagen img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .evento-info {
+            flex: 1;
+            text-align: left;
+        }
+        .evento-info h3 {
+            font-size: 2rem;
+            color: #7b3f1c;
+            margin-bottom: 1rem;
+        }
+        .evento-info p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        .telefono-destacado {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: #c98149;
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            color: white;
+            margin: 0.8rem 0;
+        }
+        /* about */
+        .about-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            align-items: center;
+            background: #fffaf5;
+            border-radius: 48px;
+            padding: 2rem;
+        }
+        .about-text {
+            flex: 1;
+        }
+        .about-text h3 {
+            font-size: 1.9rem;
+            margin-bottom: 1.2rem;
+            color: #63371e;
+        }
+        .about-text p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        .about-img {
+            flex: 1;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.1);
+        }
+        .about-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        /* contact */
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            background: white;
+            border-radius: 40px;
+            padding: 2rem;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+        }
+        .contact-info {
+            flex: 1;
+        }
+        .contact-info i {
+            margin-right: 0.8rem;
+            color: #c98149;
+            width: 28px;
+        }
+        .contact-info p {
+            margin: 1rem 0;
+            font-size: 1rem;
+        }
+        .contact-form {
+            flex: 1;
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border-radius: 28px;
+            border: 1px solid #e7cfbc;
+            background: #fffbf7;
+            font-family: 'Inter', sans-serif;
+            transition: 0.2s;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #c98149;
+            box-shadow: 0 0 0 3px #fce4d4;
+        }
+        button[type="submit"] {
+            background: #bb6b3a;
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button[type="submit"]:hover {
+            background: #9c5229;
+        }
+        /* footer */
+        footer {
+            background: #291f1a;
+            color: #ebdad0;
+            padding: 2rem 0 1.5rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+        .social-icons a {
+            color: #ebdad0;
+            font-size: 1.5rem;
+            margin-left: 1rem;
+            transition: 0.2s;
+        }
+        .social-icons a:hover {
+            color: #e8a063;
+        }
+        /* responsive */
+        @media (max-width: 850px) {
+            .nav-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .about-wrapper {
+                flex-direction: column;
+            }
+            .contact-grid {
+                flex-direction: column;
+            }
+            .eventos-grid {
+                flex-direction: column;
+                text-align: center;
+            }
+            .evento-info {
+                text-align: center;
+            }
+            .container {
+                padding: 0 20px;
+            }
+        }
+        @media (max-width: 520px) {
+            .nav-links {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navegación -->
+<header class="navbar">
+    <div class="container nav-container">
+        <div class="logo">
+            <h1>Pastelería ALY</h1>
+            <span>Sabor familiar con tradición</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#productos">Nuestros antojitos</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </div>
+</header>
+
+<!-- Hero -->
+<section id="inicio" class="hero">
+    <div class="container" style="width:100%">
+        <div class="hero-content">
+            <h1>Endulzamos tus momentos</h1>
+            <p>Recetas caseras, ingredientes frescos y mucho cariño para tus eventos y tu día a día.</p>
+            <a href="#contacto" class="btn-primary">Pide tu pastel <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- Ventajas (negocio familiar) -->
+<div class="container">
+    <div class="features-grid">
+        <div class="feature-card">
+            <i class="fas fa-heart"></i>
+            <h3>Recetas caseras</h3>
+            <p>Elaborados con recetas de generación en generación, como en casa.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-clock"></i>
+            <h3>Horario amplio</h3>
+            <p>Abierto de lunes a domingo de 7:00 am a 9:00 pm para atenderte siempre.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-birthday-cake"></i>
+            <h3>Eventos especiales</h3>
+            <p>Panqueques, postres regionales y pan tradicional para cualquier celebración.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Productos: pasteles tradicionales + nuevo bloque de pasteles para eventos -->
+<section id="productos">
+    <div class="container">
+        <h2 class="section-title">Delicias que endulzan tu mesa</h2>
+        <div class="products-grid">
+            <!-- Pastel de 3 leches -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1606890737304-57c2baf7e7f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pastel de tres leches">
+                <div class="product-info">
+                    <h3>Pastel de 3 Leches</h3>
+                    <p>Esponjoso y jugoso, disponible en sabores chocolate o vainilla. Perfecto para cumpleaños y reuniones familiares.</p>
+                    <div class="price-tag">$350 MXN</div>
+                    <span class="family-badge"><i class="fas fa-utensils"></i> Sabor tradicional</span>
+                </div>
+            </div>
+            <!-- Pastel de mil hojas -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pastel de mil hojas">
+                <div class="product-info">
+                    <h3>Pastel de Mil Hojas</h3>
+                    <p>Capas crujientes de hojaldre con crema pastelera y un toque de caramelo. Elegancia y sabor en cada bocado.</p>
+                    <div class="price-tag">$500 MXN</div>
+                    <span class="family-badge"><i class="fas fa-star"></i> Favorito de la casa</span>
+                </div>
+            </div>
+            <!-- Panqueques para eventos -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Panqueques para eventos">
+                <div class="product-info">
+                    <h3>Panqueques para Eventos</h3>
+                    <p>Suaves y esponjosos, ideales para buffets, desayunos empresariales o reuniones familiares. Precio por pieza.</p>
+                    <div class="price-tag">$30 c/u</div>
+                    <span class="family-badge"><i class="fas fa-users"></i> Por pedido especial</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN DE PASTELES PARA BODA, BAUTIZOS Y XV AÑOS (con imagen y llamada a cotizar por teléfono) -->
+        <div class="eventos-especiales">
+            <h3 style="font-size: 1.9rem; color:#7b3f1c; margin-bottom: 1rem;">🎂 Pasteles para momentos inolvidables</h3>
+            <div class="eventos-grid">
+                <div class="evento-imagen">
+                    <!-- Espacio para imagen de pastel de bodas / XV años. El cliente puede reemplazar la URL -->
+                    <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pastel para bodas, bautizos y XV años">
+                </div>
+                <div class="evento-info">
+                    <p><strong>Pastelería ALY</strong> también realiza <strong>pasteles personalizados para:</strong></p>
+                    <ul style="margin: 0.8rem 0 1rem 1.5rem;">
+                        <li><i class="fas fa-ring"></i> Bodas</li>
+                        <li><i class="fas fa-church"></i> Bautizos</li>
+                        <li><i class="fas fa-star"></i> XV años</li>
+                    </ul>
+                    <p>Diseños únicos, sabores a elegir y la calidad que nos caracteriza. <strong>Para cotizar, llámanos directamente o escríbenos por WhatsApp.</strong> ¡Te asesoramos sin compromiso!</p>
+                    <div class="telefono-destacado">
+                        <i class="fas fa-phone-alt"></i> 951 433 7643
+                    </div>
+                    <p><small>Pregunta por nuestros paquetes para eventos especiales.</small></p>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align:center; margin-top: 2rem;">
+            <a href="#contacto" class="btn-primary" style="background:#a5562c; color:white;">Contáctanos para más detalles <i class="fas fa-calendar-alt"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- Nosotros (texto proporcionado, negocio familiar) -->
+<section id="nosotros">
+    <div class="container about-wrapper">
+        <div class="about-text">
+            <h3>Más que pasteles, tradición y calidez</h3>
+            <p>En Pastelería ALY no solo hacemos pasteles ya que contamos con un amplio menú de postres, dulces regionales para cualquier tipo de eventos, pan para tus eventos así como los panes tradicionales de temporada. Si deseas alguno de estos servicios adicionales contáctanos y pregunta qué servicio deseas, ¡te esperamos!</p>
+            <p><i class="fas fa-store" style="color:#c98149;"></i> Somos una pastelería 100% familiar, con recetas originales de Oaxaca. Cada bocado está hecho con amor y los mejores ingredientes.</p>
+        </div>
+        <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1509440159596-024908522aa6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Nuestra pastelería familiar">
+        </div>
+    </div>
+</section>
+
+<!-- Contacto con datos exactos: teléfono, dirección, horario -->
+<section id="contacto">
+    <div class="container">
+        <h2 class="section-title">Contáctanos y pregunta por nosotros</h2>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3><i class="fas fa-phone-alt"></i> Visítanos o llámanos</h3>
+                <p><i class="fas fa-map-marker-alt"></i> San Juan Guelavía, Calle 5 de Mayo #49, Oaxaca, México.</p>
+                <p><i class="fas fa-phone"></i> Teléfono: <strong>951 433 7643</strong></p>
+                <p><i class="fab fa-whatsapp"></i> WhatsApp: <strong>951 433 7643</strong></p>
+                <p><i class="far fa-clock"></i> Horario: <strong>Lunes a Domingo · 7:00 am – 9:00 pm</strong></p>
+                <hr style="margin: 1.5rem 0; border-color: #f0dfcf;">
+                <p><strong>✨ ¡Atención especial para eventos!</strong> <br>Pregunta por nuestros servicios adicionales: postres regionales, pan de temporada y pasteles para boda, bautizo o XV años.</p>
+            </div>
+            <div class="contact-form">
+                <form id="familyForm">
+                    <div class="form-group">
+                        <input type="text" id="nombre" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Correo electrónico" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="telefono" placeholder="Teléfono de contacto">
+                    </div>
+                    <div class="form-group">
+                        <textarea rows="4" id="mensaje" placeholder="Cuéntanos qué servicio adicional deseas o cuál pastel te interesa (3 leches, mil hojas, panqueques, pastel de bodas, bautizo, XV años, pan de temporada, etc.)" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="background:#bb6b3a; color:white; width:100%;">Enviar mensaje <i class="fas fa-paper-plane"></i></button>
+                    <p style="font-size:0.8rem; margin-top:1rem;">Te responderemos a la brevedad, ¡te esperamos con los brazos abiertos!</p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer SOLO Pastelería ALY, sin otras empresas -->
+<footer>
+    <div class="container footer-content">
+        <p>© 2025 Pastelería ALY – Hecho con amor y tradición familiar en San Juan Guelavía.</p>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+</footer>
+
+<!-- Script para formulario y navegación suave -->
+<script>
+    (function() {
+        const form = document.getElementById('familyForm');
+        if(form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const nombre = document.getElementById('nombre')?.value.trim() || 'amigo';
+                alert(`✨ ¡Gracias ${nombre}! Hemos recibido tu mensaje.\nEn breve nos pondremos en contacto desde el teléfono 951 433 7643.\n\nPastelería ALY: tu sabor familiar en San Juan Guelavía.`);
+                form.reset();
+            });
+        }
+        // smooth scroll
+        document.querySelectorAll('.nav-links a, .btn-primary[href^="#"], .hero-content .btn-primary').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const hash = this.getAttribute('href');
+                if(hash && hash.startsWith('#') && hash !== '#') {
+                    e.preventDefault();
+                    const targetId = hash.substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    if(targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+    })();
+</script>
+</body>
+</html>
